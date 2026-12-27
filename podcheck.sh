@@ -3,8 +3,8 @@ set -euo pipefail
 shopt -s nullglob
 shopt -s failglob
 
-VERSION="v1.3.3"
-# ChangeNotes: v1.3.3 allows running without a config file
+VERSION="v1.3.4"
+# ChangeNotes: v1.3.4 fixes update checks stopping with more than 50 containers
 
 # Variables for self-updating
 ScriptArgs=( "$@" )
@@ -417,9 +417,9 @@ progress_bar() {
   QueCurrent="$1"
   QueTotal="$2"
   BarWidth=${BarWidth:-50}
-  ((Percent=100*QueCurrent/QueTotal))
-  ((Complete=BarWidth*Percent/100))
-  ((Left=BarWidth-Complete)) || true # to not throw error when result is 0
+  Percent=$((100*QueCurrent/QueTotal))
+  Complete=$((BarWidth*Percent/100))
+  Left=$((BarWidth-Complete))
   BarComplete=$(printf "%${Complete}s" | tr " " "#")
   BarLeft=$(printf "%${Left}s" | tr " " "-")
   if [[ "$QueTotal" != "$QueCurrent" ]]; then
