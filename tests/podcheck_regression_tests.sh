@@ -24,7 +24,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-printf '%s\n' 'VERSION="v1.3.3"'
+printf '%s\n' 'VERSION="v1.3.4"'
 if [[ "$range_end" -ge 200 ]]; then
   printf '%s\n' '# ChangeNotes: regression test fixture'
 fi
@@ -240,8 +240,14 @@ cp "${repo_root}/podcheck.sh" "${no_config_dir}/podcheck.sh"
 HOME="${no_config_dir}/home" bash "${no_config_dir}/podcheck.sh" -n > "${tmp_dir}/no-config.log"
 grep -Fq 'Starting container update check' "${tmp_dir}/no-config.log"
 
+for count in 51 101; do
+  FAKE_CONTAINERS="$(seq -f 'app%g' 1 "$count")" \
+    bash "${repo_root}/podcheck.sh" -n > "${tmp_dir}/progress.log"
+  grep -Fq "] $count/$count " "${tmp_dir}/progress.log"
+done
+
 header_changes="$(head -c 200 "${repo_root}/podcheck.sh" | sed -n "/ChangeNotes/s/# ChangeNotes: //p")"
-[[ "$header_changes" == "v1.3.3 allows running without a config file" ]]
+[[ "$header_changes" == "v1.3.4 fixes update checks stopping with more than 50 containers" ]]
 
 latest_snippet="$(curl --retry 3 --retry-delay 1 --connect-timeout 5 -sf -r 0-1024 "fixture")"
 latest_changes="$(echo "${latest_snippet}" | sed -n "/ChangeNotes/s/# ChangeNotes: //p")"

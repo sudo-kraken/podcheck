@@ -69,6 +69,8 @@ podcheck automates checking and updating Podman images and compose stacks, or no
 ___
 ## Changelog
 
+- **v1.3.4**: 🐛 **Bug Fixes**
+    - **Fixed**: Prevent the progress bar from stopping update checks with more than 50 containers.
 - **v1.3.3**: 🐛 **Bug Fixes**
     - **Fixed**: Allow podcheck to run with its built-in defaults when no optional config file exists.
 - **v1.3.2**: 🐛 **Bug Fixes**
